@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kritika Rag</title>
+<meta name="claude:search" content="A quiet, editorial personal portfolio for a software engineer: large serif type on white over a faint, slowly drifting background of neurons and network nodes that pass small signals between them. Three selected projects are shown with real product screenshots, then work history, education and contact. Also known as a developer portfolio, personal homepage or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f1f1ef);--soft:light-dark(#5e5e5c,#a5a5a2);
+--line:light-dark(#e6e5e1,#2a2a28);--panel:light-dark(#f4f3f0,#1a1a19);--acc:light-dark(#d9402c,#ff6a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:16.5px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.4vw,68px)}
+p{margin:0 0 14px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--acc)}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(64px,9vw,128px)}
+.label{font-size:14px;color:var(--soft);margin-bottom:18px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;margin-right:auto}
+nav .links{display:flex;gap:22px;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--soft);font-size:15px;flex:none;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-top:clamp(48px,7vw,104px);padding-bottom:clamp(40px,5vw,72px)}
+.hero>.wrap{width:100%}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;color:var(--acc);pointer-events:none}
+.tag{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(20px,2vw,26px);color:var(--soft)}
+
+.hero h1{font-size:clamp(56px,11.5vw,176px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(28px,6vw,96px);align-items:end;margin-top:clamp(24px,3vw,40px);padding-top:clamp(20px,2.4vw,32px);border-top:1px solid var(--line)}
+.hero h1 i{color:var(--acc)}
+.hero p{font-size:clamp(20px,2.2vw,27px);line-height:1.4;max-width:30ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;color:var(--soft);font-size:15px}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* projects */
+.proj{padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:2px solid var(--ink)}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:16px 40px;align-items:baseline;margin-bottom:28px}
+.ph h3{font-size:clamp(48px,6.4vw,84px)}
+.ph .one{font-size:19px;line-height:1.4}
+.ph .yr{color:var(--soft);font-size:15px;white-space:nowrap}
+.shot{background:var(--panel);border-radius:6px;padding:clamp(16px,3.4vw,48px);margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 1px 2px #0000000f,0 12px 32px -18px #00000040}
+.shot.phones{display:flex;gap:clamp(12px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shot.phones img{flex:none;width:clamp(190px,22%,250px);scroll-snap-align:start}
+.shot.phones img{border-radius:14px}
+.shot figcaption,.cap{font-size:14px;color:var(--soft);margin-top:14px}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:36px;margin-bottom:clamp(48px,7vw,88px)}
+.duo p{font-size:17.5px;max-width:58ch}
+.go{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;font-weight:500}
+.go a::after{content:" →"}
+.how{list-style:none;margin:0;padding:0}
+.how li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.how li:last-child{border-bottom:1px solid var(--line)}
+.how b{font-weight:500}
+.how span{color:var(--soft)}
+.stack{font-size:14px;color:var(--soft);margin-top:14px}
+.second{margin-top:clamp(16px,2.4vw,28px)}
+
+
+/* work */
+.jobs{margin-top:40px;border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,190px) minmax(0,260px) minmax(0,1fr);gap:12px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--soft);font-size:15px}
+.job h3{font-size:32px}
+.job .role{color:var(--soft);font-size:15px;margin-top:6px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--acc)}
+.team+.team{margin-top:26px}
+.team h4{margin:0 0 2px;font-weight:600;font-size:16.5px}
+.team .tw{color:var(--soft);font-size:14.5px;margin-bottom:8px}
+
+.early{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:40px;border-top:2px solid var(--ink)}
+.e{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.e b{font-weight:500}
+.e span{color:var(--soft);font-size:14.5px;white-space:nowrap}
+.e p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
+
+/* now */
+.now .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.now .big{font-family:"Instrument Serif",serif;font-size:clamp(28px,3.2vw,40px);line-height:1.2;margin-top:24px}
+.now .big em{color:var(--acc)}
+.now dl{margin:0;border-top:2px solid var(--ink)}
+.now dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.now dt{font-weight:500}
+.now dd{margin:0;color:var(--soft)}
+
+/* contact */
+.contact{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,56px)}
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 40px}
+.contact h2{font-size:clamp(26px,2.8vw,34px);max-width:22ch;line-height:1.15}
+.cinfo{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;font-size:15.5px}
+.mail{font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--acc);overflow-wrap:anywhere}
+.cinfo a:not(.mail){color:var(--soft);text-decoration:none}
+.cinfo a:hover{color:var(--acc)}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft);font-size:14px}
+
+@media(max-width:900px){
+.duo,.now .wrap{grid-template-columns:minmax(0,1fr)}
+.ph{grid-template-columns:minmax(0,1fr) auto}
+.ph .one{grid-column:1/-1;grid-row:2}
+.job{grid-template-columns:minmax(0,1fr)}
+.early{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.hgrid{grid-template-columns:minmax(0,1fr)}
+.hero h1{font-size:clamp(48px,14.5vw,80px)}
+nav .links{gap:14px}
+nav .links a:nth-child(n+3){display:none}
+.shot.phones img{flex:none;width:62%;scroll-snap-align:start}
+.now dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <b>Kritika Rag</b>
+  <div class="links"><a href="#projects">Projects</a><a href="#work">Work</a><a href="#now">Now</a><a href="#contact">Contact</a></div>
+ </div>
+</nav>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Kritika <i>Rag</i></h1>
+   <div class="hgrid">
+    <p>Software engineer building voice-first and AI tools for how people live, think and feel.</p>
+    <div><div class="tag">the networks in our heads, and the ones we train</div>
+     <div class="facts"><span>Bengaluru, India</span><span>Building at the edge of AI and psychology</span></div></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="projects" style="padding-top:clamp(32px,4vw,56px)">
+ <div class="wrap">
+  <div class="label">Selected projects</div>
+
+  <article class="proj">
+   <div class="ph"><h3>Aura</h3><div class="one">A private place to write, calm down and find your way back to real help.</div><div class="yr">2026 · In testing</div></div>
+   <figure class="shot phones">
+    <img src="img/aura-opening.jpg" alt="Aura's opening screen: A quiet place to put things down, with a breathing orb" width="750" height="1624" loading="lazy">
+    <img src="img/aura-today.jpg" alt="Aura's Today screen: How are you, really? with a breathing guide and calming exercises" width="750" height="1624" loading="lazy">
+    <img src="img/aura-entry.jpg" alt="A journal entry with a suggested read and private sharing options" width="750" height="1624" loading="lazy">
+    <img src="img/aura-exercises.jpg" alt="The exercise library: breathing exercises you can try and star" width="750" height="1624" loading="lazy">
+    <img src="img/aura-story.jpg" alt="My Story: a short and a fuller version of your history for people you trust" width="750" height="1624" loading="lazy">
+    <img src="img/aura-learn.jpg" alt="Learn: reading picked for what you're going through" width="750" height="1624" loading="lazy">
+    <img src="img/aura-wall.jpg" alt="The anonymous Wall: short check-ins under random nicknames with gentle reactions" width="750" height="1624" loading="lazy">
+    <img src="img/aura-support.jpg" alt="Support: a mood check-in and a step-by-step path to trained help" width="750" height="1624" loading="lazy">
+   </figure>
+   <p class="cap">Opening, Today, a journal entry, exercises, My Story, Learn, the Wall and Support. Scroll sideways to see them all. Screens use sample data.</p>
+   <div class="duo">
+    <div>
+     <p>A journaling and support app for people dealing with depression, loneliness, childhood trauma and difficult relationships. It has 13 grounding exercises, a pause plan for anger, PHQ-9 and GAD-7 check-ins scored by fixed rules, and an anonymous Wall where people check in under random nicknames. Journals stay on the phone; optional sync is end-to-end encrypted with the person's own passphrase, and help is one tap away on every screen.</p>
+     <div class="stack">Vanilla JS · Offline PWA · Supabase with row-level security · Cloudflare Workers AI</div>
+     <div class="go"><a href="https://aura-test-fs5z.netlify.app">Try the prototype</a><a href="https://github.com/kritikarag/aura">Source</a></div>
+    </div>
+    <ul class="how">
+     <li><b>Write</b><span>Type or speak, with guided prompts and a daily mood check-in</span></li>
+     <li><b>Calm</b><span>Breathing, imagery and body exercises, with an eyes-closed mode</span></li>
+     <li><b>Private</b><span>Crisis-language checks run on the device; nothing leaves unless shared</span></li>
+     <li><b>Reach out</b><span>An anonymous Wall, a guide to trained help, and free helplines</span></li>
+    </ul>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="ph"><h3>Mock Interviewer</h3><div class="one">An AI interviewer that runs timed technical interviews inside VS Code.</div><div class="yr">2026 · AI agent</div></div>
+   <figure class="shot">
+    <img src="img/mock-interviewer-flow.png" alt="Five Mock Interviewer screens: choosing a challenge, the generated question, the timed interview with a hint, the pause screen, and the scorecard" width="2020" height="800" loading="lazy">
+    <figcaption>Pick what to practise, get a checked question, interview against the clock, pause, and get a scorecard.</figcaption>
+   </figure>
+   <div class="duo">
+    <div>
+     <p>Practice sites check whether your code passes. Real interviews also look at how you get there: the questions you ask, how you plan, how you test and how you explain. Mock Interviewer writes a fresh question for you, interviews you while you code in your own editor, offers hints only when you're stuck, and grades each part of the round with evidence from what you actually did.</p>
+     <div class="stack">Python agent core · TypeScript VS Code extension · JSON-RPC · Any model in VS Code</div>
+     <div class="go"><a href="https://marketplace.visualstudio.com/items?itemName=kritikarag.mock-interviewer">VS Code Marketplace</a><a href="https://github.com/kritikarag/mock-interviewer">Source</a><a href="https://github.com/kritikarag/mock-interviewer/blob/main/docs/LEARNING-LOG.md">Build log</a></div>
+    </div>
+    <ul class="how">
+     <li><b>Generate</b><span>The model writes the question, tests and a hidden solution; tests must fail on the starter and pass on the solution</span></li>
+     <li><b>Interview</b><span>Timed stages, follow-up questions, and a think-aloud mode</span></li>
+     <li><b>Hint</b><span>A step-by-step hint ladder, with a guard so it never pastes the answer</span></li>
+     <li><b>Grade</b><span>A separate model scores each stage and targets your weakest gap next</span></li>
+    </ul>
+   </div>
+  </article>
+
+  <article class="proj">
+   <div class="ph"><h3>Tiffin</h3><div class="one">A voice-first assistant that lets home cooks run a tiffin kitchen in their own language.</div><div class="yr">2026 · Voice AI</div></div>
+   <figure class="shot">
+    <img src="img/tiffin-app-tour-en.png" alt="Four Tiffin screens: the cook talking to the assistant, customers choosing a kitchen, ordering in a few taps, and the cook's list of today's orders" width="2000" height="1087">
+    <figcaption>The cook talks to the assistant, customers pick a kitchen and order, and she sees exactly what to cook. Screens use the demo kitchen's sample data.</figcaption>
+   </figure>
+   <div class="duo">
+    <div>
+     <p>Built with Claude. A home cook says tomorrow's menu, marks dishes sold out and hears her cooking list at cut-off, all by speaking. Customers nearby read the menu and order in their own language, with no app and no account. Nothing changes her kitchen until she taps Yes.</p>
+     <div class="stack">TypeScript · Claude · Speech in and out · GoDaddy domains · 9 Indian languages</div>
+     <div class="go"><a href="https://tiffin.kitchen">Try it live</a><a href="https://github.com/kritikarag/tiffin-kitchen">Source</a></div>
+    </div>
+    <ul class="how">
+     <li><b>Start</b><span>One conversation, or a photo of a handwritten menu, becomes a live ordering page</span></li>
+     <li><b>Speak</b><span>Menus, sold-out dishes and days off, chained across tools and confirmed with Yes</span></li>
+     <li><b>Translate</b><span>Each customer reads and writes in their own language</span></li>
+     <li><b>Cook</b><span>Allergies first, exact totals, deliveries grouped by area</span></li>
+    </ul>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="work" style="padding-top:0">
+ <div class="wrap">
+  <h2>Work</h2>
+  <div class="jobs" id="jobs"></div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <h2>Earlier experience</h2>
+  <div class="early" id="early"></div>
+ </div>
+</section>
+
+<section id="education" style="padding-top:0">
+ <div class="wrap">
+  <h2>Education</h2>
+  <div class="jobs">
+   <div class="job"><div class="when">2020 – 2024</div>
+    <div><h3>Manipal University Jaipur</h3><div class="role">Jaipur, India</div></div>
+    <div><div class="team"><h4>B.Tech in Computer Science and Engineering</h4><div class="tw">CGPA 9.3</div></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="now" id="now" style="padding-top:0">
+ <div class="wrap">
+  <div>
+   <h2>Right now</h2>
+   <p class="big">Curious about why things work, whether it's a system, a model or <em>a mind</em>.</p>
+  </div>
+  <dl>
+   <div><dt>Building</dt><dd>Side projects at the edge of AI and psychology</dd></div>
+   <div><dt>Learning</dt><dd>Cognitive neuroscience, LLMs and retrieval, agentic systems</dd></div>
+   <div><dt>Reading</dt><dd>Anything on memory, emotion and how we think</dd></div>
+   <div><dt>Off the clock</dt><dd>Books, travel, and picking up a new sport as a beginner</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <h2>Let's talk about brains, models, or anything in between.</h2>
+  <div class="cinfo">
+   <a class="mail" href="mailto:kritikarag.kr@gmail.com">kritikarag.kr@gmail.com</a>
+   <a href="https://www.linkedin.com/in/kritika-rag-ba4306214/">LinkedIn</a>
+   <a href="https://github.com/kritikarag">GitHub</a>
+   <a href="https://leetcode.com/kritika_rag">LeetCode</a>
+   <a href="https://www.kaggle.com/kritikarag">Kaggle</a>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">© 2026 Kritika Rag · Bengaluru</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const jobs=[
+ {when:'Aug 2024 – now',co:'Google',role:'Software Engineer II',teams:[
+  {t:'Google Workspace',w:'Google Slides · Feb 2026 – now · Bengaluru',
+   pts:['Moved Slides PDF export to a conversion microservice, ending frontend out-of-memory crashes and cutting tail latency.',
+    'Set safe PPTX size limits so oversized files fail fast instead of wasting conversions.',
+    'Shipped embedded audio and video end to end; now leading embedded media support for the public Slides API and MCP.']},
+  {t:'Platform Infrastructure Engineering',w:'Aug 2024 – Jan 2026 · Hyderabad',
+   pts:['Migrated a core hardware-configuration service to Spanner with async shadow dual-reads.',
+    'Moved build-planning code off a legacy relational database, behind feature flags.',
+    'Migrated datacenter turn-up pipelines to graph-based hardware models.']}]},
+ {when:'Jan – Jul 2024',co:'NVIDIA',role:'System Software Engineer Intern',teams:[
+  {t:'Display diagnostics',w:'Pune',
+   pts:['Built C++ diagnostic tooling that checks display health on GPU-based systems.',
+    'Handled large, nested JSON with RapidJSON: streaming parsing, schema validation and a memory-pool allocator.',
+    'Worked test-first with Google Test.']}]}
+];
+$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${esc(j.when)}</div>
+ <div><h3>${esc(j.co)}</h3><div class="role">${esc(j.role)}</div></div>
+ <div>${j.teams.map(t=>`<div class="team"><h4>${esc(t.t)}</h4><div class="tw">${esc(t.w)}</div>
+  <ul>${t.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('');
+
+const early=[
+ ['Scaler','2022 – 2024','Problem setter and reviewer: 300+ articles reviewed, 70+ tests built.'],
+ ['GeeksforGeeks','2023','Technical content on C++ and data structures.'],
+ ['XROS Fellowship','2023','Open-source contributions to an XR learning app.'],
+ ['Amazon ML Summer School','2022','Deep networks, graphical models, sequence learning.'],
+ ['QWorld','2022','Research on gender diversity in quantum science and technology.']
+];
+$('early').innerHTML=early.map(([n,d,p])=>`<div class="e"><b>${esc(n)}</b><span>${esc(d)}</span><p>${esc(p)}</p></div>`).join('');
+
+
+// living background: organic neurons on the left drifting into artificial nodes on the right
+{
+const cv=$('bg'),g=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,N=[],P=[],ink='rgb(20,20,20)',acc='rgb(217,64,44)',mx=-1e4,my=-1e4,R=150,lastSpawn=0,lastPtr=0;
+const rgba=(c,a)=>{const m=c.match(/[\d.]+/g)||[0,0,0];return `rgba(${m[0]},${m[1]},${m[2]},${a})`};
+const colors=()=>{ink=getComputedStyle(document.body).color;acc=getComputedStyle(cv).color};
+const make=()=>{
+ const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+ cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ R=Math.max(110,Math.min(170,W/8));
+ const n=Math.round(Math.min(130,Math.max(36,W*H/15000)));
+ N=Array.from({length:n},()=>{
+  const x=Math.random()*W,bio=Math.random()<1-(x/W)*.9;
+  return {x,y:Math.random()*H,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,bio,f:0,ph:Math.random()*6.28,
+   d:bio?Array.from({length:4+Math.floor(Math.random()*3)},()=>({a:Math.random()*6.28,l:9+Math.random()*16,c:(Math.random()-.5)*.9})):null};
+ });
+ P=[];
+};
+const near=(i)=>{const a=N[i],o=[];for(let j=0;j<N.length;j++){if(j===i)continue;const b=N[j],dx=a.x-b.x,dy=a.y-b.y;if(dx*dx+dy*dy<R*R)o.push(j)}return o};
+const spawn=(i,hops)=>{const nb=near(i);if(!nb.length)return;N[i].f=1;P.push({a:i,b:nb[Math.floor(Math.random()*nb.length)],t:0,h:hops})};
+const draw=(now)=>{
+ g.clearRect(0,0,W,H);
+ // edges
+ g.lineWidth=1;
+ for(let i=0;i<N.length;i++){const a=N[i];for(let j=i+1;j<N.length;j++){const b=N[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2>R*R)continue;
+  const d=Math.sqrt(d2),k=1-d/R;g.strokeStyle=rgba(ink,k*.09);g.beginPath();g.moveTo(a.x,a.y);
+  if(a.bio&&b.bio){const s=((i*7+j*13)%2?1:-1)*d*.18;g.quadraticCurveTo((a.x+b.x)/2-dy/d*s,(a.y+b.y)/2+dx/d*s,b.x,b.y)}else g.lineTo(b.x,b.y);g.stroke()}}
+ // nodes
+ for(const n of N){
+  const pd=Math.hypot(n.x-mx,n.y-my),boost=pd<160?(1-pd/160)*.25:0,al=.2+boost;
+  if(n.bio){
+   g.strokeStyle=rgba(ink,al*.7);g.lineWidth=1;
+   for(const t of n.d){const w=Math.sin(now/1600+n.ph+t.a)*.12,ang=t.a+w,ex=n.x+Math.cos(ang)*t.l,ey=n.y+Math.sin(ang)*t.l;
+    g.beginPath();g.moveTo(n.x,n.y);g.quadraticCurveTo(n.x+Math.cos(ang+t.c)*t.l*.6,n.y+Math.sin(ang+t.c)*t.l*.6,ex,ey);g.stroke()}
+   g.fillStyle=rgba(ink,al+.08);g.beginPath();g.arc(n.x,n.y,2.8,0,6.29);g.fill();
+  }else{
+   g.strokeStyle=rgba(ink,al+.06);g.lineWidth=1.2;g.beginPath();g.arc(n.x,n.y,3.4,0,6.29);g.stroke();
+  }
+  if(n.f>0.01){g.fillStyle=rgba(acc,n.f*.22);g.beginPath();g.arc(n.x,n.y,4+n.f*9,0,6.29);g.fill();g.fillStyle=rgba(acc,n.f*.7);g.beginPath();g.arc(n.x,n.y,2.6,0,6.29);g.fill()}
+ }
+ // signals
+ for(const p of P){const a=N[p.a],b=N[p.b],x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;
+  g.fillStyle=rgba(acc,.12);g.beginPath();g.arc(x,y,6,0,6.29);g.fill();
+  g.fillStyle=rgba(acc,.75);g.beginPath();g.arc(x,y,2,0,6.29);g.fill()}
+};
+const step=(now,dt)=>{
+ for(const n of N){n.x+=n.vx*dt;n.y+=n.vy*dt;n.f*=Math.pow(.94,dt);
+  if(n.x<-30)n.x=W+30;if(n.x>W+30)n.x=-30;if(n.y<-30)n.y=H+30;if(n.y>H+30)n.y=-30}
+ const keep=[];
+ for(const p of P){const a=N[p.a],b=N[p.b],len=Math.hypot(a.x-b.x,a.y-b.y)||1;p.t+=dt*1.6/len;
+  if(p.t>=1){b.f=1;if(p.h>0){const nb=near(p.b).filter(j=>j!==p.a);if(nb.length)keep.push({a:p.b,b:nb[Math.floor(Math.random()*nb.length)],t:0,h:p.h-1})}}
+  else keep.push(p)}
+ P=keep.slice(-40);
+ if(now-lastSpawn>900){lastSpawn=now;spawn(Math.floor(Math.random()*N.length),3+Math.floor(Math.random()*3))}
+};
+colors();make();
+addEventListener('resize',()=>{make();if(still)draw(0)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(still){draw(0)}else{
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const now=performance.now();if(now-lastPtr<350)return;
+  let best=-1,bd=120*120;N.forEach((n,i)=>{const d=(n.x-mx)**2+(n.y-my)**2;if(d<bd){bd=d;best=i}});
+  if(best>=0){lastPtr=now;spawn(best,4)}},{passive:true});
+ let prev=performance.now();
+ const loop=now=>{const dt=Math.min(3,(now-prev)/16.7);prev=now;if(!document.hidden){step(now,dt);draw(now)}requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
+}
+}
+}
+</script>
+</body>
+</html>
